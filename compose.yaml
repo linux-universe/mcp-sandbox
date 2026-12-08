@@ -10,6 +10,8 @@ services:
       - 127.0.0.1:9000:9000
     volumes:
       - ${HOME}/ai-sandbox:/workspace:z
+    # podman only: maps your host user onto node (uid 1000) in the container.
+    # userns_mode: "keep-id:uid=1000,gid=1000"
     secrets:
       - sandbox_key
     environment:

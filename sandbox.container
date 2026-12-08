@@ -5,6 +5,8 @@ Description=Sandbox MCP (shell + browser) in a single container
 Image=sandbox.build
 PublishPort=127.0.0.1:9000:9000
 Volume=%h/ai-sandbox:/workspace:z
+# UserNS works rootless only, remove when running rootful (which I can't recommend)
+UserNS=keep-id:uid=1000,gid=1000
 Secret=sandbox_key,type=env,target=SUPERGATEWAY_API_KEY
 NoNewPrivileges=true
 
