@@ -1,0 +1,23 @@
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Containerfile
+      pull: true
+    image: localhost/sandbox-mcp:latest
+    container_name: sandbox
+    ports:
+      - 127.0.0.1:9000:9000
+    volumes:
+      - ${HOME}/ai-sandbox:/workspace:z
+    secrets:
+      - sandbox_key
+    environment:
+      SUPERGATEWAY_API_KEY_FILE: /run/secrets/sandbox_key
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+secrets:
+  sandbox_key:
+    file: ./sandbox_key

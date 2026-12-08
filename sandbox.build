@@ -1,0 +1,7 @@
+[Build]
+ImageTag=localhost/sandbox-mcp:latest
+SetWorkingDirectory=unit
+Pull=newer
+
+[Service]
+TimeoutStartSec=900

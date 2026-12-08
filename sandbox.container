@@ -1,0 +1,17 @@
+[Unit]
+Description=Sandbox MCP (shell + browser) in a single container
+
+[Container]
+Image=sandbox.build
+PublishPort=127.0.0.1:9000:9000
+Volume=%h/ai-sandbox:/workspace:z
+Secret=sandbox_key,type=env,target=SUPERGATEWAY_API_KEY
+NoNewPrivileges=true
+
+[Service]
+TimeoutStartSec=900
+Restart=on-failure
+
+[Install]
+# start with system
+#WantedBy=default.target
