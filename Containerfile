@@ -56,9 +56,6 @@ COPY <<'EOF' /config/config.jsonc
 }
 EOF
 
-RUN install -d -o node -g node /workspace
-
-USER node
 WORKDIR /workspace
 
 EXPOSE 9000

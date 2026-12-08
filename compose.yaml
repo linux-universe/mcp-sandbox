@@ -6,12 +6,12 @@ services:
       pull: true
     image: localhost/sandbox-mcp:latest
     container_name: sandbox
+    # recommended, if you uncomment this, make sure `~/ai-sandbox` is owned by 1000:1000.
+    # user: node
     ports:
       - 127.0.0.1:9000:9000
     volumes:
       - ${HOME}/ai-sandbox:/workspace:z
-    # podman only: maps your host user onto node (uid 1000) in the container.
-    # userns_mode: "keep-id:uid=1000,gid=1000"
     secrets:
       - sandbox_key
     environment:
